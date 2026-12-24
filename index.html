@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23382e">
+  <meta name="description" content="A little taste of Japan in the heart of Abuja. Discover matcha, mochi, Japanese comfort plates and slow cafe moments at Arigato.">
+  <title>Arigato — Matcha, Mochi & Good Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #23382e;
+      --ink-soft: #526258;
+      --cream: #f7f4ec;
+      --paper: #fffdf8;
+      --sage: #dce8d7;
+      --lime: #d7e9a9;
+      --orange: #d77b57;
+      --line: rgba(35,56,46,.13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 22px 60px rgba(35,56,46,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--orange); }
+    .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 50px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: white; font-size: 12px; font-weight: 700; letter-spacing: .04em; transition: transform .2s ease, background .2s ease, color .2s ease; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); background: #344e40; }
+    .button--light { border-color: rgba(255,255,255,.65); background: transparent; color: white; }
+    .button--light:hover { border-color: white; background: white; color: var(--ink); }
+    .button svg { width: 16px; height: 16px; }
+    .topline { height: 34px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #f5f1e8; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .topline span { color: var(--lime); margin-inline: 5px; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(247,244,236,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 180px; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--serif); font-size: 23px; line-height: 1; }
+    .brand-name { display: block; font-family: var(--serif); font-size: 21px; letter-spacing: .03em; line-height: 1; }
+    .brand-sub { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 8px; letter-spacing: .22em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 34px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: var(--ink-soft); font-size: 12px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav .button { min-height: 43px; padding-inline: 18px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; }
+    .menu-toggle svg { width: 20px; height: 20px; }
+    .hero { position: relative; min-height: 690px; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: #25382f; color: white; }
+    .hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; opacity: .68; }
+    .hero:after { position: absolute; z-index: -1; content: ""; inset: 0; background: linear-gradient(90deg, rgba(20,37,29,.92) 0%, rgba(20,37,29,.78) 42%, rgba(20,37,29,.14) 100%), linear-gradient(0deg, rgba(20,37,29,.35), transparent 45%); }
+    .hero-content { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 100px 0 116px; }
+    .hero .eyebrow { color: #e5e8d9; }
+    .hero h1 { max-width: 690px; margin: 26px 0 22px; font-family: var(--serif); font-size: clamp(54px, 7.5vw, 94px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+    .hero h1 em { color: var(--lime); font-weight: 500; }
+    .hero-copy { max-width: 450px; margin: 0 0 32px; color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 55px; color: rgba(255,255,255,.72); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-note:before { content: ""; width: 35px; height: 1px; background: var(--lime); }
+    .hero-stamp { position: absolute; right: max(5%, calc((100% - 1160px)/2)); bottom: 70px; display: grid; place-items: center; width: 116px; height: 116px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: white; text-align: center; transform: rotate(10deg); }
+    .hero-stamp span { max-width: 76px; font-family: var(--serif); font-size: 16px; line-height: 1.15; }
+    .hero-stamp small { display: block; margin-top: 5px; font-family: var(--sans); font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
+    .intro { padding: 112px 0 106px; }
+    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 12%; }
+    .intro h2 { max-width: 440px; margin: 20px 0 0; font-size: clamp(38px, 4.7vw, 57px); line-height: 1.08; }
+    .intro h2 span { color: var(--orange); }
+    .intro-copy { max-width: 490px; color: var(--ink-soft); font-size: 14px; line-height: 1.95; }
+    .intro-copy p { margin: 0 0 18px; }
+    .text-link { display: inline-flex; align-items: center; gap: 11px; margin-top: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--orange); color: var(--ink); font-size: 12px; font-weight: 700; }
+    .text-link svg { width: 15px; height: 15px; }
+    .menu-section { padding: 100px 0 112px; background: var(--paper); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+    .section-head h2 { margin: 15px 0 0; font-size: clamp(40px, 5vw, 60px); line-height: 1; }
+    .section-head p { max-width: 330px; margin: 0 0 4px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .menu-card { overflow: hidden; border: 1px solid var(--line); background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .menu-image { position: relative; aspect-ratio: 1.28 / 1; overflow: hidden; background: var(--sage); }
+    .menu-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .menu-card:hover .menu-image img { transform: scale(1.045); }
+    .menu-tag { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: var(--lime); color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .menu-body { padding: 19px 19px 18px; }
+    .menu-title-row { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .menu-title-row h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+    .price { flex: none; padding-top: 4px; color: var(--orange); font-size: 13px; font-weight: 700; }
+    .menu-body p { min-height: 42px; margin: 10px 0 17px; color: var(--ink-soft); font-size: 11px; line-height: 1.75; }
+    .order-item { display: inline-flex; align-items: center; gap: 9px; padding: 0 0 5px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+    .order-item svg { width: 13px; height: 13px; }
+    .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 35px; padding-top: 23px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 11px; }
+    .menu-foot strong { color: var(--ink); }
+    .story { position: relative; padding: 112px 0; overflow: hidden; background: var(--sage); }
+    .story:before { position: absolute; top: -160px; right: -120px; width: 440px; height: 440px; border: 1px solid rgba(35,56,46,.12); border-radius: 50%; content: ""; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9%; }
+    .story-photo { position: relative; padding: 0 32px 32px 0; }
+    .story-photo img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
+    .story-photo:after { position: absolute; right: 0; bottom: 0; z-index: 0; width: 64%; height: 58%; border: 1px solid rgba(35,56,46,.35); content: ""; }
+    .story-photo img { position: relative; z-index: 1; }
+    .story-copy h2 { max-width: 470px; margin: 18px 0 24px; font-size: clamp(39px, 4.6vw, 56px); line-height: 1.06; }
+    .story-copy h2 em { color: var(--orange); font-style: normal; }
+    .story-copy p { max-width: 450px; color: var(--ink-soft); font-size: 13px; line-height: 1.95; }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; padding-top: 26px; border-top: 1px solid rgba(35,56,46,.16); }
+    .value strong { display: block; margin-bottom: 6px; font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    .value span { color: var(--ink-soft); font-size: 10px; line-height: 1.6; }
+    .reasons { padding: 105px 0; background: var(--paper); }
+    .reasons-head { max-width: 540px; margin: 0 auto 54px; text-align: center; }
+    .reasons-head .eyebrow:before { display: none; }
+    .reasons-head h2 { margin: 18px 0 15px; font-size: clamp(39px, 4.5vw, 54px); line-height: 1.05; }
+    .reasons-head p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+    .reason-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .reason { padding: 30px 28px; border: 1px solid var(--line); }
+    .reason-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 25px; border-radius: 50%; background: var(--sage); }
+    .reason-icon svg { width: 20px; height: 20px; }
+    .reason h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 600; }
+    .reason p { margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.85; }
+    .quote-band { padding: 88px 24px; background: var(--ink); color: white; text-align: center; }
+    .quote-mark { color: var(--lime); font-family: var(--serif); font-size: 66px; line-height: .7; }
+    .quote-band blockquote { max-width: 760px; margin: 18px auto 23px; font-family: var(--serif); font-size: clamp(25px, 3.4vw, 39px); line-height: 1.35; letter-spacing: -.025em; }
+    .quote-band p { margin: 0; color: rgba(255,255,255,.65); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .visit { padding: 110px 0; }
+    .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; }
+    .visit h2 { margin: 18px 0 18px; font-size: clamp(40px, 4.8vw, 57px); line-height: 1.05; }
+    .visit-lead { max-width: 370px; color: var(--ink-soft); font-size: 13px; line-height: 1.85; }
+    .contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 20px; margin: 34px 0; padding-top: 27px; border-top: 1px solid var(--line); }
+    .detail-label { display: block; margin-bottom: 8px; color: var(--ink-soft); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .detail-value { display: block; font-size: 12px; font-weight: 600; line-height: 1.7; }
+    .detail-note { display: block; margin-top: 5px; color: #7b857e; font-size: 10px; line-height: 1.6; }
+    .visit-card { position: relative; min-height: 480px; overflow: hidden; background: var(--sage); }
+    .visit-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .visit-card:after { position: absolute; inset: 35% 0 0; content: ""; background: linear-gradient(0deg, rgba(20,37,29,.82), transparent); }
+    .visit-card-copy { position: absolute; z-index: 1; right: 28px; bottom: 28px; left: 28px; color: white; }
+    .visit-card-copy span { display: block; margin-bottom: 10px; color: var(--lime); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .visit-card-copy h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 32px; font-weight: 500; }
+    .visit-card-copy p { margin: 0; color: rgba(255,255,255,.78); font-size: 11px; }
+    .closing { padding: 66px 24px; background: var(--lime); text-align: center; }
+    .closing h2 { margin: 0 0 14px; font-size: clamp(35px, 4.5vw, 54px); line-height: 1.05; }
+    .closing p { margin: 0 0 25px; color: var(--ink-soft); font-size: 13px; }
+    .footer { padding: 38px 0 24px; background: #1b2c23; color: white; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 30px; }
+    .footer .brand-mark { border-color: rgba(255,255,255,.6); }
+    .footer .brand-sub { color: rgba(255,255,255,.55); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer-links a { color: rgba(255,255,255,.7); font-size: 11px; }
+    .footer-bottom { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.55); font-size: 9px; line-height: 1.7; }
+    .footer-bottom p { max-width: 580px; margin: 0; }
+    .floating-wa { position: fixed; z-index: 30; right: 22px; bottom: 22px; display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #286c4b; color: white; box-shadow: 0 10px 26px rgba(25,55,39,.28); transition: transform .2s ease; }
+    .floating-wa:hover { transform: translateY(-4px) scale(1.04); }
+    .floating-wa svg { width: 25px; height: 25px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 19px; }
+      .nav .button { display: none; }
+      .hero { min-height: 650px; }
+      .hero-stamp { right: 5%; bottom: 38px; width: 90px; height: 90px; }
+      .hero-stamp span { font-size: 13px; }
+      .intro-grid, .story-grid, .visit-grid { gap: 6%; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap, .hero-content { width: min(100% - 36px, 500px); }
+      .topline { font-size: 8px; letter-spacing: .1em; }
+      .nav { min-height: 70px; }
+      .brand { min-width: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: var(--cream); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links li a { display: block; padding: 13px 3px; border-bottom: 1px solid var(--line); }
+      .hero { min-height: 670px; align-items: end; }
+      .hero-photo { object-position: 58% center; }
+      .hero:after { background: linear-gradient(90deg, rgba(20,37,29,.82), rgba(20,37,29,.35)), linear-gradient(0deg, rgba(20,37,29,.76), transparent 80%); }
+      .hero-content { padding: 105px 0 95px; }
+      .hero h1 { font-size: clamp(54px, 15vw, 76px); }
+      .hero-copy { font-size: 13px; }
+      .hero-stamp { top: 25px; right: 22px; bottom: auto; width: 78px; height: 78px; }
+      .hero-stamp span { font-size: 11px; }
+      .hero-note { margin-top: 35px; font-size: 8px; }
+      .intro, .story, .reasons, .visit { padding: 76px 0; }
+      .intro-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; gap: 27px; }
+      .intro h2 { max-width: 420px; font-size: 42px; }
+      .intro-copy { font-size: 13px; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .section-head p { margin-top: 17px; }
+      .menu-section { padding: 78px 0; }
+      .menu-grid { grid-template-columns: 1fr; gap: 16px; }
+      .menu-image { aspect-ratio: 1.5 / 1; }
+      .menu-body p { min-height: 0; }
+      .menu-foot { align-items: start; flex-direction: column; gap: 8px; }
+      .story-photo { max-width: 430px; padding-right: 18px; padding-bottom: 18px; }
+      .story-photo img { aspect-ratio: 4 / 3.6; }
+      .story-copy h2 { font-size: 43px; }
+      .values { gap: 12px; }
+      .value strong { font-size: 16px; }
+      .value span { font-size: 9px; }
+      .reasons-head { margin-bottom: 35px; }
+      .reason-grid { grid-template-columns: 1fr; gap: 12px; }
+      .reason { padding: 24px; }
+      .reason-icon { margin-bottom: 17px; }
+      .quote-band { padding: 70px 24px; }
+      .visit-grid { gap: 38px; }
+      .visit-card { min-height: 390px; }
+      .contact-details { gap: 20px 12px; }
+      .closing { padding: 55px 20px; }
+      .footer-top, .footer-bottom { align-items: start; flex-direction: column; }
+      .footer-links { gap: 18px; }
+      .floating-wa { right: 15px; bottom: 15px; width: 52px; height: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">A little taste of Japan in Abuja <span>✳</span> Open daily · 10 am — 10 pm</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Arigato home">
+        <span class="brand-mark" aria-hidden="true">あ</span>
+        <span><span class="brand-name">arigato</span><span class="brand-sub">matcha · mochi · moments</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#menu">The menu</a></li>
+        <li><a href="#why">Why Arigato</a></li>
+        <li><a href="#visit">Find us</a></li>
+      </ul>
+      <a class="button" data-wa href="https://wa.me/2348000000000" target="_blank" rel="noopener">Order on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=88" alt="Warm, intimate restaurant interior" fetchpriority="high">
+      <div class="hero-content">
+        <span class="eyebrow">Your new favourite slow-down spot</span>
+        <h1>Good days<br>begin with <em>arigato.</em></h1>
+        <p class="hero-copy">A little Japanese-inspired café tucked into the heart of Abuja. Come for the matcha, stay for the mochi, and leave with a little more joy than you came with.</p>
+        <div class="hero-actions">
+          <a class="button" href="#menu">Explore the menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a class="button button--light" data-wa href="https://wa.me/2348000000000" target="_blank" rel="noopener">Say konnichiwa</a>
+        </div>
+        <div class="hero-note">Thoughtfully made · Happily shared</div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>little joys,<small>big flavour</small></span></div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap intro-grid">
+        <div>
+          <span class="eyebrow">Welcome to Arigato</span>
+          <h2 class="serif">A softer pace.<br><span>A brighter plate.</span></h2>
+        </div>
+        <div class="intro-copy">
+          <p>We believe the best moments are often the simplest: a silky matcha poured just right, a warm bite shared across the table, a familiar face saved a seat.</p>
+          <p>Arigato brings together Japanese café favourites and Abuja's love for good food, warm conversations and beautiful little details. No rush. Just really good things.</p>
+          <a class="text-link" href="#story">Get to know us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">A few crowd favourites</span><h2 class="serif">Made to make<br>you smile.</h2></div>
+          <p>From first sip to last bite, there's something lovely waiting for you. Here's a taste of what we're serving.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=82" alt="Freshly whisked green tea in a cup" loading="lazy"><span class="menu-tag">House favourite</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Iced Matcha Latte</h3><span class="price">₦5,500</span></div><p>Bright ceremonial-style green tea, creamy milk and just the right touch of sweetness.</p><button class="order-item" data-item="Iced Matcha Latte">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=82" alt="Creamy café latte served in a ceramic cup" loading="lazy"><span class="menu-tag">Comfort in a cup</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Hojicha Latte</h3><span class="price">₦5,000</span></div><p>Roasted Japanese green tea with mellow, toasty notes and a velvety finish.</p><button class="order-item" data-item="Hojicha Latte">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=82" alt="Colourful strawberry dessert in a bowl" loading="lazy"><span class="menu-tag">A sweet little treat</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Strawberry Mochi</h3><span class="price">₦4,500</span></div><p>Two soft, pillowy bites with a delicate fruit centre. Made for sharing — or not.</p><button class="order-item" data-item="Strawberry Mochi">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=82" alt="Fluffy pancakes stacked for brunch" loading="lazy"><span class="menu-tag">Weekend mood</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Soufflé Pancakes</h3><span class="price">₦8,500</span></div><p>Cloud-soft Japanese-style pancakes with seasonal fruit and a little maple magic.</p><button class="order-item" data-item="Soufflé Pancakes">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=82" alt="Freshly prepared grilled sandwich filling" loading="lazy"><span class="menu-tag">Lunch crush</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Katsu Sando</h3><span class="price">₦9,500</span></div><p>Crispy golden cutlet, fluffy milk bread and our tangy house katsu sauce.</p><button class="order-item" data-item="Katsu Sando">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-image"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=82" alt="Japanese-inspired rice bowl with fresh toppings" loading="lazy"><span class="menu-tag">A proper meal</span></div>
+            <div class="menu-body"><div class="menu-title-row"><h3>Teriyaki Rice Bowl</h3><span class="price">₦12,500</span></div><p>Steamed rice, glazed teriyaki protein, crisp vegetables and sesame.</p><button class="order-item" data-item="Teriyaki Rice Bowl">Order this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          </article>
+        </div>
+        <div class="menu-foot"><span><strong>Good to know:</strong> Sample menu and prices shown in Nigerian naira.</span><span>Ask us about today's specials.</span></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap story-grid">
+        <div class="story-photo"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85" alt="Cosy modern café interior with warm lighting" loading="lazy"></div>
+        <div class="story-copy">
+          <span class="eyebrow">The heart behind the hello</span>
+          <h2 class="serif">Small rituals.<br><em>Big-hearted</em> hospitality.</h2>
+          <p>Arigato means thank you — and that's where our story begins. A thank-you for the people who make a place feel like home, for the ingredients that inspire us, and for the everyday moments worth slowing down to enjoy.</p>
+          <p>Our little café is imagined as a welcoming corner for curious eaters, matcha lovers, lunch catch-ups and solo dates with a good book.</p>
+          <div class="values">
+            <div class="value"><strong>Made fresh</strong><span>Care in every cup and plate.</span></div>
+            <div class="value"><strong>Feel at home</strong><span>Warm welcomes, always.</span></div>
+            <div class="value"><strong>Stay curious</strong><span>New flavours to discover.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons" id="why">
+      <div class="wrap">
+        <div class="reasons-head">
+          <span class="eyebrow">The Arigato feeling</span>
+          <h2 class="serif">More than a café.<br>A little happy place.</h2>
+          <p>Thoughtful details turn a quick stop into the best part of your day.</p>
+        </div>
+        <div class="reason-grid">
+          <article class="reason">
+            <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-1 12H8L7 8Z"/><path d="M9 8a3 3 0 0 1 6 0M12 3v2M5 5l2 2M19 5l-2 2"/></svg></div>
+            <h3>Good things, made well</h3><p>Carefully prepared café favourites, balanced flavours and ingredients we'd happily serve to our own friends.</p>
+          </article>
+          <article class="reason">
+            <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8.5 12h7"/></svg></div>
+            <h3>Room for everyone</h3><p>Come with your favourite people or take a moment for yourself. There's always a seat at our table.</p>
+          </article>
+          <article class="reason">
+            <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div>
+            <h3>A fresh little twist</h3><p>Japanese-inspired flavours meet Abuja energy — familiar comforts with something new to fall for.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <blockquote>Sometimes the best thing on the menu is the moment you make around it.</blockquote>
+      <p>Take your time. You're at Arigato.</p>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <span class="eyebrow">Come say hello</span>
+          <h2 class="serif">Your table<br>is waiting.</h2>
+          <p class="visit-lead">Drop by for a slow morning, a midday pick-me-up or an unhurried catch-up. We can't wait to welcome you.</p>
+          <div class="contact-details">
+            <div><span class="detail-label">Find us</span><span class="detail-value">Wuse 2, Abuja, FCT</span><span class="detail-note">Exact street address to be confirmed.</span></div>
+            <div><span class="detail-label">Opening hours</span><span class="detail-value">Every day<br>10:00 am — 10:00 pm</span><span class="detail-note">Demo hours; please confirm.</span></div>
+            <div><span class="detail-label">WhatsApp orders</span><span class="detail-value">+234 800 000 0000</span><span class="detail-note">Placeholder line — replace before launch.</span></div>
+            <div><span class="detail-label">Instagram</span><span class="detail-value">@arigato.abuja</span><span class="detail-note">Sample social handle.</span></div>
+          </div>
+          <a class="button" data-wa href="https://wa.me/2348000000000" target="_blank" rel="noopener">Chat with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="visit-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Inviting restaurant dining space" loading="lazy">
+          <div class="visit-card-copy"><span>Find your happy place</span><h3>Arigato, Abuja</h3><p>Wuse 2 · Abuja, Nigeria</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2 class="serif">A little matcha moment?</h2>
+      <p>Make today a little more delicious. We'd love to save you a spot.</p>
+      <a class="button" data-wa href="https://wa.me/2348000000000" target="_blank" rel="noopener">Let's make it happen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#home" aria-label="Arigato home"><span class="brand-mark" aria-hidden="true">あ</span><span><span class="brand-name">arigato</span><span class="brand-sub">matcha · mochi · moments</span></span></a>
+        <div class="footer-links"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#why">Why Arigato</a><a href="#visit">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="year"></span> Arigato Café. All good things reserved.<br>Concept demo: business details, menu, prices, address, hours and contact information are sample placeholders and should be confirmed before launch.</p><span>Made with care in Abuja ✳</span></div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" data-wa aria-label="Chat with Arigato on WhatsApp" href="https://wa.me/2348000000000" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.2 8.2 0 0 1-12.2 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z"/><path d="M9 8.7c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.5.8 1.1 1.4 1.9 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .3-.1 1-.7 1.4-.5.4-1.1.6-1.8.4-1.1-.3-2.4-.9-3.7-2.1-1-.9-1.7-2.1-1.9-2.9-.2-.8 0-1.5.4-2.1.2-.3.4-.5.6-.6Z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var WHATSAPP_NUMBER = '2348000000000'; // Demo placeholder: replace with the real business number (digits only).
+      var BUSINESS_NAME = 'Arigato';
+      var generalMessage = 'Hi ' + BUSINESS_NAME + ', I saw your website and would like to order.';
+      var links = document.querySelectorAll('[data-wa]');
+      links.forEach(function (link) {
+        link.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(generalMessage);
+      });
+      document.querySelectorAll('[data-item]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var item = button.getAttribute('data-item');
+          var message = 'Hi ' + BUSINESS_NAME + ', I saw your website and would like to order ' + item + '.';
+          window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+        });
+      });
+      var toggle = document.querySelector('.menu-toggle');
+      var nav = document.querySelector('.nav-links');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+        });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }());
+  </script>
+</body>
+</html>
